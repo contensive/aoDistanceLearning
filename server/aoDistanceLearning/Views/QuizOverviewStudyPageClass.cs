@@ -18,25 +18,26 @@ namespace Contensive.Addons.DistanceLearning {
                 if (quiz == null) {
                     string qs = cp.Doc.RefreshQueryString;
                     qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureDashboard, true);
-                    cp.Response.Redirect("?" + qs);
+                    cp.Response.Redirect("?" + qs, "no quiz found");
                     return "";
                 }
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case "Save":
-                        quiz.customTopCopy = cp.Doc.GetText(nameof(quiz.customTopCopy));
-                        quiz.videoEmbedCode = cp.Doc.GetText(nameof(quiz.videoEmbedCode));
+                        quiz.customTopCopy = cp.Doc.GetTextSafe(nameof(quiz.customTopCopy));
+                        quiz.videoEmbedCode = cp.Doc.GetTextUnsafe(nameof(quiz.videoEmbedCode));
                         //
                         // todo -- need to use cp.db.CreateUploadFieldPath()
                         string courseMaterialFieldName = nameof(quiz.courseMaterial);
-                        string courseMaterialPathFilename = cp.Db.CreateUploadFieldPathFilename(QuizModel.tableMetadata.tableNameLower, courseMaterialFieldName, quiz.id, cp.Doc.GetText(courseMaterialFieldName));
+                        string courseMaterialPathFilename = cp.Db.CreateUploadFieldPathFilename(QuizModel.tableMetadata.tableNameLower, courseMaterialFieldName, quiz.id, cp.Doc.GetTextUnsafe(courseMaterialFieldName));
                         string courseMaterialPath = courseMaterialPathFilename.Replace(courseMaterialPathFilename, "");
                         cp.CdnFiles.SaveUpload(courseMaterialFieldName, courseMaterialPath, ref courseMaterialPathFilename);
                         quiz.courseMaterial = courseMaterialPathFilename;
                         //
                         //
-                        quiz.courseMaterial = cp.Doc.GetText(nameof(quiz.courseMaterial));
-                        quiz.studyCopy.content = cp.Doc.GetText(nameof(quiz.studyCopy));
+                        quiz.courseMaterial = cp.Doc.GetTextUnsafe(nameof(quiz.courseMaterial));
+                        quiz.studyCopy.content = cp.Doc.GetTextUnsafe(nameof(quiz.studyCopy));
 
                         quiz.save(cp);
                         break;
@@ -44,7 +45,7 @@ namespace Contensive.Addons.DistanceLearning {
                         string qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeaturesQuizOverviewDetails, true);
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, quiz.id.ToString(), true);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "cancel study page");
                         break;
                 }
                 //

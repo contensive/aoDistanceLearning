@@ -15,15 +15,15 @@ namespace Contensive.distanceLearningImportTool.Model.viewModels {
                 // 
                 // ajax routines return a different name for button
                 // 
-                button = cp.Doc.GetText("ajaxButton");
+                button = cp.Doc.GetTextUnsafe("ajaxButton");
                 if (string.IsNullOrEmpty(button)) {
-                    button = cp.Doc.GetText(common.rnButton);
+                    button = cp.Doc.GetTextUnsafe(common.rnButton);
                 }
 
                 // Check if exist a file to upload 
-                if (!string.IsNullOrEmpty(cp.Doc.GetText("notificationEmail"))) {
+                if (!string.IsNullOrEmpty(cp.Doc.GetTextUnsafe("notificationEmail"))) {
                     // 
-                    application.notificationEmail = cp.Doc.GetText("notificationEmail");
+                    application.notificationEmail = cp.Doc.GetTextUnsafe("notificationEmail");
                     // 
                 }
                 // 

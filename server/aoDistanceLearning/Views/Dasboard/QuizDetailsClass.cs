@@ -46,7 +46,7 @@ namespace Contensive.Addons.DistanceLearning {
                 CPCSBaseClass cs = cp.CSNew();
                 BaseClasses.LayoutBuilder.LayoutBuilderBaseClass form = cp.AdminUI.CreateLayoutBuilder();
                 string qs = "";
-                int responseId = cp.Utils.EncodeInteger(cp.Doc.GetText("id"));
+                int responseId = cp.Doc.GetInteger("id");
                 //
                 //
                 // return converted layout

@@ -16,17 +16,18 @@ namespace Contensive.Addons.DistanceLearning {
                 string qs;
                 //
                 // -- process buttons
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case "Cancel":
                         //
                         // -- no quiz provided, go back to dashboard (can't tell which feature is dashboard so just go to landing for this portal)
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", "");
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "cancel quiz details");
                         return "";
                 }
-                string requestQuizName = cp.Doc.GetText("quizName");
+                string requestQuizName = cp.Doc.GetTextSafe("quizName");
                 int requestQuizId = cp.Doc.GetInteger("quizId");
                 string innerBody = "";
                 QuizModel quiz = DbBaseModel.create<QuizModel>(cp, requestQuizId);
@@ -38,14 +39,14 @@ namespace Contensive.Addons.DistanceLearning {
                         //
                         // -- create new quiz from name
                         quiz = DbBaseModel.addDefault<QuizModel>(cp);
-                        quiz.name = cp.Doc.GetText("quizName");
+                        quiz.name = cp.Doc.GetTextSafe("quizName");
                         quiz.save(cp);
                     } else {
                         //
                         // -- no quiz provided, go back to dashboard (can't tell which feature is dashboard so just go to landing for this portal)
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", "");
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "no quiz found");
                         return "";
                     }
                 }

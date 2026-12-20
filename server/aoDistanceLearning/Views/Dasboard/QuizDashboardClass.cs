@@ -13,13 +13,14 @@ namespace Contensive.Addons.DistanceLearning {
             }
 
             string result = "";
-            BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass listReport = cp.AdminUI.CreateLayoutBuilderList();
+            BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass listReport = cp.AdminUI.CreateLayoutBuilderList("{061eafdb-147c-4f09-afb8-7e51aa5181f3}");
             try {
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case "Edit": {
                             int quizId = cp.Doc.GetInteger(Constants.rnQuizId);
-                            cp.Response.Redirect("?aa=0&tx=&ad=0&af=4&asf=1&cid=" + cp.Content.GetID(QuizModel.tableMetadata.contentName) + "&id=" + quizId);
+                            cp.Response.Redirect("?aa=0&tx=&ad=0&af=4&asf=1&cid=" + cp.Content.GetID(QuizModel.tableMetadata.contentName) + "&id=" + quizId, "edit quiz in admin");
                             break;
                         }
                     case "Delete": {
@@ -30,12 +31,12 @@ namespace Contensive.Addons.DistanceLearning {
                 }
 
 
-                string quizname = cp.Doc.GetText("QuizName");
+                string quizname = cp.Doc.GetTextSafe("QuizName");
                 if (string.IsNullOrEmpty(quizname)) {
                     CPBlockBaseClass layout = cp.BlockNew();
                     CPCSBaseClass cs = cp.CSNew();
-                    DateTime filterDateFrom = cp.Utils.EncodeDate(cp.Doc.GetText(Constants.rnFilterDateFrom));
-                    DateTime filterDateTo = cp.Utils.EncodeDate(cp.Doc.GetText(Constants.rnFilterDateTo));
+                    DateTime filterDateFrom = cp.Doc.GetDate(Constants.rnFilterDateFrom);
+                    DateTime filterDateTo = cp.Doc.GetDate(Constants.rnFilterDateTo);
                     DateTime tmpDate;
                     //
                     if ((filterDateTo != DateTime.MinValue) & (filterDateTo < filterDateFrom)) {
@@ -74,7 +75,7 @@ namespace Contensive.Addons.DistanceLearning {
                         string qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeaturesQuizOverviewDetails, true);
                         qs = cp.Utils.ModifyQueryString(qs, "QuizId", quiz.id.ToString(), true);
-                        listReport.setCell("<a href=\"?" + qs + "\">" + quiz.name + "</a>");
+                        listReport.setCellHtml($"<a href=\"?{cp.Utils.EncodeHTML(qs)}\">{cp.Utils.EncodeHTML(quiz.name)}</a>");
                         //
                         listReport.columnCellClass = "afwTextAlignCenter";
                         listReport.setCell(responseList.Count.ToString());
@@ -88,7 +89,7 @@ namespace Contensive.Addons.DistanceLearning {
                         miniForm += cp.Html.Hidden(Constants.rnQuizId, quiz.id.ToString());
                         miniForm = cp.Html.Form(miniForm);
                         listReport.columnCellClass = "afwTextAlignCenter";
-                        listReport.setCell(miniForm);
+                        listReport.setCellHtml(miniForm);
                         rowPtr++;
                     }
                     //inputForm = "<div class=\"afwTextAlignRight\">"
@@ -113,7 +114,7 @@ namespace Contensive.Addons.DistanceLearning {
                     qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeaturesQuizOverviewDetails, true);
                     qs = cp.Utils.ModifyQueryString(qs, "QuizId", "");
                     qs = cp.Utils.ModifyQueryString(qs, "quizName", quizname);
-                    cp.Response.Redirect("?" + qs);
+                    cp.Response.Redirect("?" + qs, "search quiz by name");
                     return "";
                 }
             } catch (Exception ex) {

@@ -20,44 +20,45 @@ namespace Contensive.Addons.DistanceLearning {
                     // -- no quiz provided, go back to quiz list
                     qs = cp.Doc.RefreshQueryString;
                     qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureDashboard, true);
-                    cp.Response.Redirect("?" + qs);
+                    cp.Response.Redirect("?" + qs, "no quiz found");
                     return "";
                 }
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case Constants.buttonCancel:
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, quiz.id.ToString());
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeaturesQuizOverviewDetails);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "cancel scoring");
                         break;
                     case Constants.buttonSave:
-                        quiz.ACaption = cp.Doc.GetText("aCaption");
+                        quiz.ACaption = cp.Doc.GetTextSafe("aCaption");
                         quiz.APercentile = cp.Doc.GetNumber("APercentile");
                         quiz.APassingGrade = cp.Doc.GetBoolean("aPassingGrade");
-                        quiz.BCaption = cp.Doc.GetText("BCaption");
+                        quiz.BCaption = cp.Doc.GetTextSafe("BCaption");
                         quiz.BPercentile = cp.Doc.GetNumber("BPercentile");
                         quiz.BPassingGrade = cp.Doc.GetBoolean("BPassingGrade");
-                        quiz.CCaption = cp.Doc.GetText("CCaption");
+                        quiz.CCaption = cp.Doc.GetTextSafe("CCaption");
                         quiz.CPercentile = cp.Doc.GetNumber("CPercentile");
                         quiz.CPassingGrade = cp.Doc.GetBoolean("CPassingGrade");
-                        quiz.DCaption = cp.Doc.GetText("DCaption");
+                        quiz.DCaption = cp.Doc.GetTextSafe("DCaption");
                         quiz.DPercentile = cp.Doc.GetNumber("DPercentile");
                         quiz.DPassingGrade = cp.Doc.GetBoolean("DPassingGrade");
-                        quiz.FCaption = cp.Doc.GetText("FCaption");
+                        quiz.FCaption = cp.Doc.GetTextSafe("FCaption");
                         //quiz.FPercentile = cp.Doc.GetNumber("FPercentile");
                         quiz.FPassingGrade = cp.Doc.GetBoolean("FPassingGrade");
                         quiz.certificateTypeId = cp.Doc.GetInteger("certificateTypeId");
                         quiz.certificationTypeId = cp.Doc.GetInteger(Constants.rnCertificationTypeId);
                         quiz.certificationCECs = cp.Doc.GetNumber("certificationCECs");
                         quiz.addSuccessCopy = cp.Doc.GetBoolean("addSuccessCopy");
-                        quiz.successCopy = cp.Doc.GetText("successCopy");
+                        quiz.successCopy = cp.Doc.GetTextUnsafe("successCopy");
                         quiz.save(cp);
                         break;
                 }
                 //
                 // -- create the upper part of the page, the list of scoring
-                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass layout = cp.AdminUI.CreateLayoutBuilderList();
+                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass layout = cp.AdminUI.CreateLayoutBuilderList("{99758dd6-6df4-4260-98ef-f511a76458fa}");
                 layout.title = "Grading";
                 layout.isOuterContainer = true;
                 layout.includeBodyColor = false;
@@ -91,29 +92,29 @@ namespace Contensive.Addons.DistanceLearning {
                 layout.columnName = "quizGradingCaptions";
                 //
                 layout.addRow();
-                layout.setCell(cp.Html.InputText("aPercentile", quiz.APercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
-                layout.setCell(cp.Html.CheckBox("aPassingGrade", quiz.APassingGrade, "afwInput"));
-                layout.setCell(cp.Html.InputText("aCaption", quiz.ACaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
+                layout.setCellHtml(cp.Html.InputText("aPercentile", quiz.APercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
+                layout.setCellHtml(cp.Html.CheckBox("aPassingGrade", quiz.APassingGrade, "afwInput"));
+                layout.setCellHtml(cp.Html.InputText("aCaption", quiz.ACaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
                 //
                 layout.addRow();
-                layout.setCell(cp.Html.InputText("bPercentile", quiz.BPercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
-                layout.setCell(cp.Html.CheckBox("bPassingGrade", quiz.BPassingGrade, "afwInput"));
-                layout.setCell(cp.Html.InputText("bCaption", quiz.BCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
+                layout.setCellHtml(cp.Html.InputText("bPercentile", quiz.BPercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
+                layout.setCellHtml(cp.Html.CheckBox("bPassingGrade", quiz.BPassingGrade, "afwInput"));
+                layout.setCellHtml(cp.Html.InputText("bCaption", quiz.BCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
                 //
                 layout.addRow();
-                layout.setCell(cp.Html.InputText("cPercentile", quiz.CPercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
-                layout.setCell(cp.Html.CheckBox("cPassingGrade", quiz.CPassingGrade, "afwInput"));
-                layout.setCell(cp.Html.InputText("cCaption", quiz.CCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
+                layout.setCellHtml(cp.Html.InputText("cPercentile", quiz.CPercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
+                layout.setCellHtml(cp.Html.CheckBox("cPassingGrade", quiz.CPassingGrade, "afwInput"));
+                layout.setCellHtml(cp.Html.InputText("cCaption", quiz.CCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
                 //
                 layout.addRow();
-                layout.setCell(cp.Html.InputText("dPercentile", quiz.DPercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
-                layout.setCell(cp.Html.CheckBox("dPassingGrade", quiz.DPassingGrade, "afwInput"));
-                layout.setCell(cp.Html.InputText("dCaption", quiz.DCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
+                layout.setCellHtml(cp.Html.InputText("dPercentile", quiz.DPercentile.ToString(), 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:right;\">"));
+                layout.setCellHtml(cp.Html.CheckBox("dPassingGrade", quiz.DPassingGrade, "afwInput"));
+                layout.setCellHtml(cp.Html.InputText("dCaption", quiz.DCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
                 //
                 layout.addRow();
-                layout.setCell("&nbsp;");
-                layout.setCell(cp.Html.CheckBox("fPassingGrade", quiz.FPassingGrade, "afwInput"));
-                layout.setCell(cp.Html.InputText("fCaption", quiz.FCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
+                layout.setCellHtml("&nbsp;");
+                layout.setCellHtml(cp.Html.CheckBox("fPassingGrade", quiz.FPassingGrade, "afwInput"));
+                layout.setCellHtml(cp.Html.InputText("fCaption", quiz.FCaption, 255, "afwInput", "").Replace(">", " style=\"width:100%;text-align:left;\">"));
                 //
                 BaseClasses.LayoutBuilder.LayoutBuilderNameValueBaseClass certLayout = cp.AdminUI.CreateLayoutBuilderNameValue();
                 certLayout.title = "Certifications";

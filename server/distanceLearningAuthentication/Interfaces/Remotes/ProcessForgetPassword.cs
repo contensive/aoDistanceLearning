@@ -14,7 +14,7 @@ namespace Contensive.distanceLearningAuthentication.Interfaces.Remotes {
             try {
                 // 
                 // 
-                string email = CP.Doc.GetText("email");
+                string email = CP.Doc.GetTextUnsafe("email");
                 if (!string.IsNullOrEmpty(email)) {
                     // 
                     Model.solutionModels.Login.ForgetPassword(CP, email);

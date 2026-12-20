@@ -124,12 +124,12 @@ namespace Controllers {
                 throw new ApplicationException("getInstanceId called without valid designBlockName.");
             // 
             // -- if this code is running during page rendering, read the instanceId from the process
-            string result = cp.Doc.GetText("instanceId");
+            string result = cp.Doc.GetTextUnsafe("instanceId");
             if ((!string.IsNullOrWhiteSpace(result)))
                 return result;
             // 
             // -- if this code is running as a remoteMethod, read the instanceId from the form submission
-            result = cp.Doc.GetText("forminstanceId");
+            result = cp.Doc.GetTextUnsafe("forminstanceId");
             if ((!string.IsNullOrWhiteSpace(result)))
                 return result;
             // 
@@ -138,7 +138,7 @@ namespace Controllers {
                 // 
                 // -- no instance Id, create a unquie string for this page, but display error is already used on this page
                 result = "DesignBlockUsedWithoutInstanceId-[" + designBlockName + "]-PageId-" + cp.Doc.PageId.ToString();
-                if ((!string.IsNullOrEmpty(cp.Doc.GetText(result)))) {
+                if ((!string.IsNullOrEmpty(cp.Doc.GetTextUnsafe(result)))) {
                     // 
                     // -- no instance Id, second occurance, display error
                     returnHtmlMessage += "<p>Error, this design block is used twice on this page. This is only allowed if it was added with the drag-drop tool, or includes a unique instance id.</p>";
@@ -154,7 +154,7 @@ namespace Controllers {
                 // 
                 // -- addon run on admin site
                 result = "DesignBlockUsedOnAdminSite-[" + designBlockName + "]";
-                if ((!string.IsNullOrEmpty(cp.Doc.GetText(result)))) {
+                if ((!string.IsNullOrEmpty(cp.Doc.GetTextUnsafe(result)))) {
                     // 
                     // -- admin site, second occurance, display error
                     returnHtmlMessage += "<p>Error, this design block is used twice on the admin site. This is only allowed if it was added with the drag-drop tool, or includes a unique instance id.</p>";

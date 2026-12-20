@@ -16,14 +16,15 @@ namespace Contensive.Addons.DistanceLearning {
                 CPCSBaseClass cs = cp.CSNew();
                 QuizModel quiz = DbBaseModel.create<QuizModel>(cp, cp.Doc.GetInteger("QuizId"));
                 QuizQuestionModel quizQuestion = DbBaseModel.create<QuizQuestionModel>(cp, cp.Doc.GetInteger("ID"));
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case "Edit":
                         string qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureQuizOverviewQuestionDetails);
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, cp.Doc.GetInteger(Constants.rnQuizId).ToString());
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuestionId, cp.Doc.GetInteger(Constants.rnQuestionId).ToString());
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "edit question");
                         break;
                     case "Delete":
                         DbBaseModel.delete<QuizQuestionModel>(cp, cp.Doc.GetInteger(Constants.rnQuestionId));
@@ -32,7 +33,7 @@ namespace Contensive.Addons.DistanceLearning {
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureQuizOverviewQuestionDetails);
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, cp.Doc.GetInteger(Constants.rnQuizId).ToString());
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "add question");
                         // qs = cp.Utils.ModifyQueryString(qs, constants.rnQuestionId, " ");
 
                         break;
@@ -47,7 +48,7 @@ namespace Contensive.Addons.DistanceLearning {
                 }
                 //
                 // -- create view
-                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass reportList = cp.AdminUI.CreateLayoutBuilderList();
+                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass reportList = cp.AdminUI.CreateLayoutBuilderList("{a364f297-9e69-4b21-a92d-a6e6b4e16cb6}");
                 reportList.isOuterContainer = true;
                 //
                 // -- add button as link
@@ -133,7 +134,7 @@ namespace Contensive.Addons.DistanceLearning {
             }
             //
             reportList.columnCellClass = "afwTextAlignLeft";
-            reportList.setCell(question.copy);
+            reportList.setCellHtml(question.copy);
             reportList.setCell(question.sortOrder.ToString());
             //
             string miniForm = "";
@@ -143,7 +144,7 @@ namespace Contensive.Addons.DistanceLearning {
             miniForm += cp.Html.Hidden(Constants.rnQuizId, question.quizId.ToString());
             miniForm = cp.Html.Form(miniForm);
             reportList.columnCellClass = "afwTextAlignRight";
-            reportList.setCell(miniForm);
+            reportList.setCellHtml(miniForm);
         }
 
     }

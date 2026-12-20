@@ -3,7 +3,12 @@
     "allow": [
       "Bash(dotnet build:*)",
       "WebFetch(domain:raw.githubusercontent.com)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git -C \"C:\\\\Git\\\\contensive-skills\" pull)",
+      "Bash(curl:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(git rm:*)",
+      "WebFetch(domain:contensive.github.io)"
     ]
   }
 }

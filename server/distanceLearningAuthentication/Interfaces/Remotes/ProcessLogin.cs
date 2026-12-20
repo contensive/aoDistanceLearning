@@ -13,7 +13,7 @@ namespace Contensive.distanceLearningAuthentication.Interfaces.Remotes {
             var remoteResponse = new Model.architectureModels.remoteResponseObject();
             try {
                 // 
-                Model.solutionModels.Login.ProcessLogin(CP, deserializeLoginObject(CP, CP.Doc.GetText("jsonData")), ref remoteResponse.errors);
+                Model.solutionModels.Login.ProcessLogin(CP, deserializeLoginObject(CP, CP.Doc.GetTextUnsafe("jsonData")), ref remoteResponse.errors);
                 if (remoteResponse.errors.Count > 0) {
                     remoteResponse.data = "Process Login Result Error";
                     CP.User.Logout();

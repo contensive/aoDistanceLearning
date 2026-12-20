@@ -87,7 +87,7 @@ namespace Models.View {
                         }
                         quizProgress = answeredCount / (double)responseDetailList.Count;
                         result.progressText = System.Convert.ToString(Math.Floor(quizProgress * 100));
-                        jsHead = "$(document).ready(function(){$(\"#progressbar\").progressbar({value:" + result.progressText + "});});";
+                        jsHead = "document.addEventListener('DOMContentLoaded',function(){jQuery(\"#progressbar\").progressbar({value:" + result.progressText + "});});";
                         cp.Doc.AddHeadJavascript(jsHead);
                     }
 

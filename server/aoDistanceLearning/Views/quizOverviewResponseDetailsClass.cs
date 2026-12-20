@@ -21,12 +21,14 @@ namespace Contensive.Addons.DistanceLearning {
                     member = DbBaseModel.addDefault<PersonModel>(cp, response.memberID);
                     member.name = "unknown";
                 }
-                if (cp.Doc.GetText(Constants.rnButton) == Constants.buttonCancel) {
+                string button = cp.Doc.GetTextUnsafe(Constants.rnButton);
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
+                if (button == Constants.buttonCancel) {
                     // -- go back to response
                     string qs = cp.Doc.RefreshQueryString;
                     qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureQuizOverviewResults, true);
                     qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, quiz.id.ToString(), true);
-                    cp.Response.Redirect("?" + qs);
+                    cp.Response.Redirect("?" + qs, "cancel response details");
                     return "";
                 }
                 BaseClasses.LayoutBuilder.LayoutBuilderBaseClass form = cp.AdminUI.CreateLayoutBuilder();

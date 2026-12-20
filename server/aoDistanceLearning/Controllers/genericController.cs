@@ -129,7 +129,7 @@ namespace Contensive.Addons.DistanceLearning.Controllers {
             string returnValue = "";
             try {
                 if (cp.Doc.IsProperty(requestName)) {
-                    returnValue = cp.Doc.GetText(requestName, "");
+                    returnValue = cp.Doc.GetTextUnsafe(requestName, "");
                 } else if (cs.OK()) {
                     returnValue = cs.GetText(fieldName);
                 }

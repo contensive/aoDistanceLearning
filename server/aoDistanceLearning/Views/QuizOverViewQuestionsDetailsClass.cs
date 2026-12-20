@@ -27,37 +27,40 @@ namespace Contensive.Addons.DistanceLearning {
                     if (quiz == null) {
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureDashboard);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "no quiz found");
                         return result;
                     } else {
                         question = new QuizQuestionModel();
                         question.quizId = quiz.id;
                     }
                 }
-                if (quiz == null) quiz = DbBaseModel.create<QuizModel>(cp, question.quizId);
-                string button = cp.Doc.GetText("button");
+                if (quiz == null) {
+                    quiz = DbBaseModel.create<QuizModel>(cp, question.quizId);
+                }
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case Constants.buttonSave:
-                        question.copy = cp.Doc.GetText("copy");
+                        question.copy = cp.Doc.GetTextSafe("copy");
                         question.points = cp.Doc.GetInteger("points");
-                        question.instructions = cp.Doc.GetText("instructions");
+                        question.instructions = cp.Doc.GetTextUnsafe("instructions");
                         question.quizId = cp.Doc.GetInteger("quizId");
                         question.subjectID = cp.Doc.GetInteger("SubjectId");
-                        question.sortOrder = cp.Doc.GetText("SortOrder");
+                        question.sortOrder = cp.Doc.GetTextUnsafe("SortOrder");
                         question.save(cp);
                         List<QuizAnswerModel> quizAnswersList = QuizAnswerModel.getAnswersForQuestionList(cp, question.id);
                         foreach (QuizAnswerModel quizAnswer in quizAnswersList) {
-                            quizAnswer.copy = cp.Doc.GetText(Constants.rnAnswerCopy + quizAnswer.id);
+                            quizAnswer.copy = cp.Doc.GetTextSafe(Constants.rnAnswerCopy + quizAnswer.id);
                             quizAnswer.correct = cp.Doc.GetBoolean("Correct" + quizAnswer.id);
                             quizAnswer.save(cp);
                             qs = cp.Doc.RefreshQueryString;
                             qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, question.quizId.ToString());
                             qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureQuizOverviewQuestionList);
-                            cp.Response.Redirect("?" + qs);
+                            cp.Response.Redirect("?" + qs, "saved question");
                         }
 
                         for (int ptr = 0; ptr <= Constants.maxQuestionAnswer - 1; ptr++) {
-                            string answerCopy = cp.Doc.GetText(Constants.rnAnswerCopyBlank + ptr.ToString());
+                            string answerCopy = cp.Doc.GetTextSafe(Constants.rnAnswerCopyBlank + ptr.ToString());
                             if (!string.IsNullOrEmpty(answerCopy)) {
                                 QuizAnswerModel newAnswer = new QuizAnswerModel();
                                 newAnswer.copy = answerCopy;
@@ -69,13 +72,13 @@ namespace Contensive.Addons.DistanceLearning {
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, question.quizId.ToString());
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureQuizOverviewQuestionList);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "saved question");
                         break;
                     case Constants.buttonCancel:
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, Constants.rnQuizId, question.quizId.ToString());
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureQuizOverviewQuestionList);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "cancel question details");
                         break;
                 }
 

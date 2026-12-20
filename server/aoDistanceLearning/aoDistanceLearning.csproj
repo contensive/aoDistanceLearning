@@ -8,8 +8,8 @@
     <AssemblyOriginatorKeyFile>key1.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Contensive.CPBaseClass" Version="25.7.18.3" />
-    <PackageReference Include="Contensive.DbModels" Version="25.7.18.3" />
+    <PackageReference Include="Contensive.CPBaseClass" Version="26.12.18.13201" />
+    <PackageReference Include="Contensive.DbModels" Version="26.12.18.13201" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\DefaultLandingPageLayout.txt" />

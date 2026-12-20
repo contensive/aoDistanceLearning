@@ -22,16 +22,17 @@ namespace Contensive.Addons.DistanceLearning {
                     // -- no quiz provided, go back to quiz list
                     qs = cp.Doc.RefreshQueryString;
                     qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeatureDashboard, true);
-                    cp.Response.Redirect("?" + qs);
+                    cp.Response.Redirect("?" + qs, "no quiz found");
                     return "";
                 }
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case "Cancel":
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeaturesQuizOverviewDetails, true);
                         qs = cp.Utils.ModifyQueryString(qs, "QuizId", quiz.id.ToString(), true);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "cancel results");
                         break;
                     case "Refresh":
                         //qs = cp.Doc.RefreshQueryString;
@@ -47,7 +48,7 @@ namespace Contensive.Addons.DistanceLearning {
                 DateTime filterFromDate = cp.Doc.GetDate(Constants.rnFilterDateFrom);
                 DateTime filterToDate = cp.Doc.GetDate(Constants.rnFilterDateTo);
                 //
-                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass layout = cp.AdminUI.CreateLayoutBuilderList();
+                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass layout = cp.AdminUI.CreateLayoutBuilderList("{6969a1ad-49af-4b10-a76e-ee736f73772f}");
                 layout.addFormHidden(Constants.rnQuizId, quiz.id.ToString());
                 layout.addFormButton(Constants.buttonCancel);
                 layout.addFormButton(Constants.buttonRefresh);
@@ -96,7 +97,7 @@ namespace Contensive.Addons.DistanceLearning {
                     qs = cp.Utils.ModifyQueryString(qs, "QuizId", quiz.id.ToString(), true);
                     string name = quizResponse.userFirstName + " " + quizResponse.userLastName;
                     if (string.IsNullOrEmpty(name.Trim())) name = quizResponse.userName;
-                    layout.setCell("<div><a href=\"?" + qs + "\"> " + name + " </ a></div>");
+                    layout.setCellHtml($"<div><a href=\"?{cp.Utils.EncodeHTML(qs)}\"> {cp.Utils.EncodeHTML(name)} </a></div>");
                     layout.setCell(GenericController.getShortDateString(quizResponse.dateSubmitted));
                     layout.setCell(quizResponse.attemptNumber.ToString());
                     layout.setCell(Convert.ToInt32(0.5 + quizResponse.score).ToString() + "%");

@@ -19,7 +19,7 @@ namespace Contensive.Addons.DistanceLearning {
 
             try {
                 QuizModel quiz;
-                string quizName = cp.Doc.GetText("quizName");
+                string quizName = cp.Doc.GetTextSafe("quizName");
                 if (quizName != String.Empty) {
                     quiz = DbBaseModel.addDefault<QuizModel>(cp);
                     quiz.name = quizName;
@@ -32,17 +32,18 @@ namespace Contensive.Addons.DistanceLearning {
                     return "";
                 }
 
-                string button = cp.Doc.GetText("button");
+                string button = cp.Doc.GetTextUnsafe("button");
+                if (!string.IsNullOrEmpty(button)) { cp.Html.VerifyFormCsrf(); }
                 switch (button) {
                     case "Save":
-                        quiz.name = cp.Doc.GetText("name");
+                        quiz.name = cp.Doc.GetTextSafe("name");
                         quiz.allowRetake = cp.Doc.GetBoolean("allowRetake");
                         quiz.questionPresentation = cp.Doc.GetInteger("questionPresentation");
                         quiz.maxNumberQuest = cp.Doc.GetInteger("maxNumberQuest");
-                        quiz.customButtonCopy = cp.Doc.GetText(nameof(quiz.customButtonCopy));
-                        string subjectNameEditList = cp.Doc.GetText(Constants.rnSubjectNameEditList);
+                        quiz.customButtonCopy = cp.Doc.GetTextSafe(nameof(quiz.customButtonCopy));
+                        string subjectNameEditList = cp.Doc.GetTextSafe(Constants.rnSubjectNameEditList);
                         if (true) {
-                            string subjectIdEditList = cp.Doc.GetText(Constants.rnSubjectIdEditList);
+                            string subjectIdEditList = cp.Doc.GetTextUnsafe(Constants.rnSubjectIdEditList);
                             List<string> subjectNameList = new List<string>();
                             if (!string.IsNullOrEmpty(subjectNameEditList)) {
                                 subjectNameList.AddRange(subjectNameEditList.Split(new string[] { Environment.NewLine }, StringSplitOptions.None));
@@ -90,7 +91,7 @@ namespace Contensive.Addons.DistanceLearning {
                         qs = cp.Doc.RefreshQueryString;
                         qs = cp.Utils.ModifyQueryString(qs, "dstFeatureGuid", Constants.portalFeaturesQuizOverviewDetails, true);
                         qs = cp.Utils.ModifyQueryString(qs, "QuizId", quiz.id.ToString(), true);
-                        cp.Response.Redirect("?" + qs);
+                        cp.Response.Redirect("?" + qs, "cancel settings");
                         break;
                 }
                 //

@@ -40,7 +40,7 @@ namespace Contensive.Addons.DistanceLearning {
                     // 
                     // -- Process the View being submitted
                     List<string> userMessageList = new List<string>();
-                    if ((!string.IsNullOrEmpty(cp.Doc.GetText(Constants.rnButton)))) {
+                    if ((!string.IsNullOrEmpty(cp.Doc.GetTextUnsafe(Constants.rnButton)))) {
                         //
                         // -- button pressed, process input
                         if ((!Controllers.GenericController.isDateEmpty(response.dateSubmitted))) {
@@ -477,7 +477,7 @@ namespace Contensive.Addons.DistanceLearning {
         /// <param name="userMessages"></param>
         private static void processStudyForm(CPBaseClass cp, QuizModel quiz, QuizResponseModel response) {
             try {
-                string button = cp.Doc.GetText(rnButton);
+                string button = cp.Doc.GetTextUnsafe(rnButton);
                 if ((!string.IsNullOrEmpty(button))) {
                     if ((GenericController.isDateEmpty(response.dateStarted))) { response.dateStarted = DateTime.Now; }
                     response.lastPageNumber = 1;
@@ -493,7 +493,7 @@ namespace Contensive.Addons.DistanceLearning {
         private static int processOnlineQuizForm(CPBaseClass cp, QuizModel quiz, QuizResponseModel response, List<QuizResponseDetailModel> responseDetailsList, ref List<string> userMessages) {
             int result = 0;
             try {
-                switch (cp.Doc.GetText(rnButton)) {
+                switch (cp.Doc.GetTextUnsafe(rnButton)) {
                     case buttonPrevious: {
                             // 
                             // previous - if past start, try studypage
@@ -555,7 +555,7 @@ namespace Contensive.Addons.DistanceLearning {
         private static int processScoreCardForm(CPBaseClass cp, DistanceLearning.Models.QuizModel quiz, ref DistanceLearning.Models.QuizResponseModel response, ref List<string> userMessages) {
             int result = 0;
             try {
-                if (cp.Doc.GetText(rnButton) == buttonRetakeQuiz)
+                if (cp.Doc.GetTextUnsafe(rnButton) == buttonRetakeQuiz)
                     // 
                     // start a retake - create a response and set dstPageOrder, isStudyPage
                     // 
@@ -615,7 +615,7 @@ namespace Contensive.Addons.DistanceLearning {
                         + cr + "<div class=\"progressbarTitle\">Your Progress " + quizProgressText + "%</div>"
                         + cr + "<div id=\"progressbar\"></div>"
                         + cr + "</div>";
-                    jsHead = "$(document).ready(function(){$(\"#progressbar\").progressbar({value:" + quizProgressText + "});});";
+                    jsHead = "document.addEventListener('DOMContentLoaded',function(){jQuery(\"#progressbar\").progressbar({value:" + quizProgressText + "});});";
                     cp.Doc.AddHeadJavascript(jsHead);
                 }
                 hint = 10;

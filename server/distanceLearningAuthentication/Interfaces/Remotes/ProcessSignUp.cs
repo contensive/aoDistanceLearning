@@ -13,7 +13,7 @@ namespace Contensive.distanceLearningAuthentication.Interfaces.Remotes {
             var remoteResponse = new Model.architectureModels.remoteResponseObject();
             try {
                 // 
-                var SignUp = deserializeSignUpObject(CP, CP.Doc.GetText("jsonData"));
+                var SignUp = deserializeSignUpObject(CP, CP.Doc.GetTextUnsafe("jsonData"));
                 // 
                 Model.dbModels.User.CreateUser(CP, ref SignUp, ref remoteResponse.errors);
                 // 

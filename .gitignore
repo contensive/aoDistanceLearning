@@ -252,6 +252,9 @@ paket-files/
 *.sln.iml
 WebDeploymentPackage/Setup.msi
 
+# Collection zip files
+collections/**/*.zip
+
 # User ignores
 /source/CliSetup.out.txt
 /source/Cli.Installer/componentsGenerated.wxs

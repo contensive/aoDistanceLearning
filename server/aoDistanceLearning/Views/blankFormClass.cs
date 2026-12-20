@@ -79,7 +79,7 @@ namespace Contensive.Addons.DistanceLearning {
                 // apply any javascript to doc
                 //
                 if (js != "") {
-                    cp.Doc.AddHeadJavascript("jQuery(document).ready(function(){" + js + Constants.cr + "});");
+                    cp.Doc.AddHeadJavascript("document.addEventListener('DOMContentLoaded',function(){" + js + Constants.cr + "});");
                 }
                 //
                 // return converted layout

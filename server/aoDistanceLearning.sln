@@ -35,8 +35,5 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5EF3E94D-1453-4C86-B277-C1BB42B694A8}
-		BuildVersion_BuildVersioningStyle = None.None.Increment.TimeStamp
-		BuildVersion_AssemblyInfoFilename = onlineQuiz\My Project\AssemblyInfo.vb
-		BuildVersion_UseGlobalSettings = True
 	EndGlobalSection
 EndGlobal

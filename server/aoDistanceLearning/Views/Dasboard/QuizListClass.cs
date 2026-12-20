@@ -42,14 +42,14 @@ namespace Contensive.Addons.DistanceLearning {
             string s = "";
             try {
                 CPCSBaseClass cs = cp.CSNew();
-                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass layout = cp.AdminUI.CreateLayoutBuilderList();
+                BaseClasses.LayoutBuilder.LayoutBuilderListBaseClass layout = cp.AdminUI.CreateLayoutBuilderList("{061eafdb-147c-4f09-afb8-7e51aa5181f3}");
                 string sql = "";
                 string qs;
                 string qsBase;
                 string userName = "";
                 string filterForm;
-                DateTime filterDateFrom = cp.Utils.EncodeDate(cp.Doc.GetText(Constants.rnFilterDateFrom));
-                DateTime filterDateTo = cp.Utils.EncodeDate(cp.Doc.GetText(Constants.rnFilterDateTo));
+                DateTime filterDateFrom = cp.Doc.GetDate(Constants.rnFilterDateFrom);
+                DateTime filterDateTo = cp.Doc.GetDate(Constants.rnFilterDateTo);
                 DateTime tmpDate;
                 string sqlWhere = "";
                 //
@@ -124,7 +124,7 @@ namespace Contensive.Addons.DistanceLearning {
                         if (userName.ToLower() == "guest") { userName += " #" + cs.GetInteger("userId"); }
                         layout.addRow();
                         qs = cp.Utils.ModifyQueryString(qsBase, "id", cs.GetInteger(Constants.rnResponseId).ToString(), true);
-                        layout.setCell("<a href=\"?" + qs + "\">" + cs.GetText("quizName") + "</a>");
+                        layout.setCellHtml($"<a href=\"?{cp.Utils.EncodeHTML(qs)}\">{cp.Utils.EncodeHTML(cs.GetText("quizName"))}</a>");
                         layout.setCell(userName);
                         layout.setCell(GenericController.getShortDateString(cs.GetDate("dateSubmitted")));
                         //
